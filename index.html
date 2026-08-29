@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fast, responsive note-taking web application with local storage.">
+  <title>NoteFlow - Smart Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+          <h1>NoteFlow</h1>
+          <span>Smart Notes</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="all">📚 All Notes <span id="allCount">0</span></button>
+        <button class="nav-item" data-view="favorites">⭐ Favorites <span id="favoriteCount">0</span></button>
+        <button class="nav-item" data-view="archived">📦 Archived <span id="archiveCount">0</span></button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-title">Tags</div>
+        <div id="tagList" class="tag-list"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="themeBtn" class="secondary-wide">🌙 Toggle Theme</button>
+        <button id="clearBtn" class="danger-wide">Clear All Notes</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+        <div>
+          <h2 id="viewTitle">All Notes</h2>
+          <p id="viewSubtitle">Your ideas, tasks and memories in one place.</p>
+        </div>
+        <button id="newNoteBtn" class="primary-btn">＋ New Note</button>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card"><span>Total</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>Favorites</span><strong id="statFavorites">0</strong></div>
+        <div class="stat-card"><span>Archived</span><strong id="statArchived">0</strong></div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search title, content or tag..." autocomplete="off">
+        </div>
+        <select id="sortSelect" aria-label="Sort notes">
+          <option value="updated">Recently updated</option>
+          <option value="created">Recently created</option>
+          <option value="az">Title A-Z</option>
+          <option value="za">Title Z-A</option>
+        </select>
+      </section>
+
+      <section id="notesGrid" class="notes-grid"></section>
+
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">📝</div>
+        <h3>No notes found</h3>
+        <p>Create a note or change your search/filter.</p>
+        <button id="emptyNewBtn" class="primary-btn">Create Note</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">New Note</h3>
+        <button id="closeModal" class="close-btn" aria-label="Close">×</button>
+      </div>
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+        <label for="noteTitle">Title</label>
+        <input id="noteTitle" maxlength="80" required placeholder="Enter a title">
+
+        <label for="noteContent">Content</label>
+        <textarea id="noteContent" maxlength="5000" rows="10" required placeholder="Write your note..."></textarea>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="noteTag">Tag</label>
+            <input id="noteTag" maxlength="24" placeholder="e.g. Study">
+          </div>
+          <label class="check">
+            <input id="noteFavorite" type="checkbox"> ⭐ Favorite
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
